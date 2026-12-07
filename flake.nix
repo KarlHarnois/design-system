@@ -3,7 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    knave.url = "github:knave-lang/knave/v0.15.0";
+    knave = {
+      url = "github:knave-lang/knave/v0.15.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

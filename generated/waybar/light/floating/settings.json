@@ -1,0 +1,58 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 26,
+  "margin-top": 7,
+  "margin-right": 7,
+  "margin-left": 7,
+  "spacing": 0,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [
+    "group/status",
+    "group/clock"
+  ],
+  "group/status": {
+    "orientation": "inherit",
+    "modules": [
+      "pulseaudio",
+      "battery"
+    ]
+  },
+  "group/clock": {
+    "orientation": "inherit",
+    "modules": [
+      "clock#date",
+      "clock#time"
+    ]
+  },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "10": "0"
+    }
+  },
+  "pulseaudio": {
+    "format": "vol {volume}%",
+    "format-muted": "vol ---",
+    "min-length": 7,
+    "align": 1
+  },
+  "battery": {
+    "format": "bat {capacity}%",
+    "format-charging": "chg {capacity}%",
+    "min-length": 7,
+    "align": 1,
+    "states": {
+      "critical": 9
+    },
+    "format-critical": "bat {capacity:02}%"
+  },
+  "clock#date": {
+    "format": "{:%a %d %b}"
+  },
+  "clock#time": {
+    "format": "{:%H:%M}"
+  }
+}

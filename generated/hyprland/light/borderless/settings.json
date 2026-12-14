@@ -1,0 +1,91 @@
+{
+  "curve": [
+    {
+      "_args": [
+        "ease-out",
+        {
+          "type": "bezier",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.58,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "config": {
+    "general": {
+      "gaps_in": {
+        "top": 3,
+        "right": 4,
+        "bottom": 4,
+        "left": 3
+      },
+      "gaps_out": {
+        "top": 5,
+        "right": 7,
+        "bottom": 7,
+        "left": 7
+      },
+      "border_size": 1,
+      "col": {
+        "active_border": "rgb(555555)",
+        "inactive_border": "rgb(d4d4d4)"
+      }
+    },
+    "decoration": {
+      "rounding": 4
+    },
+    "animations": {
+      "enabled": true
+    }
+  },
+  "animation": [
+    {
+      "leaf": "windows",
+      "enabled": false
+    },
+    {
+      "leaf": "workspaces",
+      "enabled": false
+    },
+    {
+      "leaf": "border",
+      "enabled": false
+    },
+    {
+      "leaf": "fade",
+      "enabled": true,
+      "speed": 1,
+      "bezier": "ease-out"
+    },
+    {
+      "leaf": "windowsMove",
+      "enabled": true,
+      "speed": 1,
+      "bezier": "ease-out"
+    },
+    {
+      "leaf": "windowsIn",
+      "enabled": false
+    },
+    {
+      "leaf": "windowsOut",
+      "enabled": false
+    },
+    {
+      "leaf": "fadeIn",
+      "enabled": false
+    },
+    {
+      "leaf": "fadeOut",
+      "enabled": false
+    }
+  ]
+}

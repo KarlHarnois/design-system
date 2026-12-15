@@ -32,6 +32,10 @@
 
       checks = forEachSystem (pkgs: {
         tests = self.packages.${pkgs.stdenv.hostPlatform.system}.default.tests;
+        generated = pkgs.callPackage ./nix/generated-check.nix {
+          generated = self.lib.generated;
+          designSystem = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        };
       });
 
       devShells = forEachSystem (pkgs: {
@@ -45,6 +49,8 @@
           DESIGN_SYSTEM_WEB_FONTS = self.packages.${pkgs.stdenv.hostPlatform.system}.web-fonts;
         };
       });
+
+      lib.generated = ./generated;
 
       homeManagerModules.default = import ./nix/hm-module.nix self;
 

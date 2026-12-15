@@ -16,6 +16,8 @@ pnpm install
 pnpm build
 ```
 
+After changing the tokens or the bar spec, run `pnpm generate` and commit `generated/`.
+
 Run `pnpm specimen` to browse the tokens in a Chromium window without extensions, so browser vim plugins leave its keys alone.
 
 ## Use with Home Manager
@@ -43,3 +45,5 @@ designSystem.waybar.colors."color.focus" = "#d79921";
 ```
 
 `designSystem.colors` holds every color token of the selected theme, by token id.
+
+To read the theme files, such as `glossary/glossary.json`, use `lib.generated`, not the package: reading the package builds it during evaluation.

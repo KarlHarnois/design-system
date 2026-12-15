@@ -8,10 +8,9 @@ self:
 
 let
   cfg = config.designSystem;
-  system = pkgs.stdenv.hostPlatform.system;
   modifiers = (builtins.fromJSON (builtins.readFile ../tokens/resolver.json)).modifiers;
-  themeDirectory = "${cfg.package}/waybar/${cfg.theme}/${cfg.waybar.style}";
-  hyprlandDirectory = "${cfg.package}/hyprland/${cfg.theme}/${cfg.waybar.style}";
+  themeDirectory = "${cfg.generated}/waybar/${cfg.theme}/${cfg.waybar.style}";
+  hyprlandDirectory = "${cfg.generated}/hyprland/${cfg.theme}/${cfg.waybar.style}";
   hyprlandManagedByHomeManager =
     config.wayland.windowManager.hyprland.enable
     && (config.wayland.windowManager.hyprland.configType or "hyprlang") == "lua";
@@ -19,7 +18,7 @@ let
   isCssGap = attrs: attrs ? top;
   waybarManagedByHomeManager = config.programs.waybar.enable;
   waybarSettings = builtins.fromJSON (builtins.readFile "${themeDirectory}/settings.json");
-  glossary = builtins.fromJSON (builtins.readFile "${cfg.package}/glossary/glossary.json");
+  glossary = builtins.fromJSON (builtins.readFile "${cfg.generated}/glossary/glossary.json");
   colorEntries = builtins.filter (entry: entry.type == "color") glossary;
   themeColors = builtins.listToAttrs (
     map (entry: lib.nameValuePair entry.id entry.values.${cfg.theme}) colorEntries
@@ -38,13 +37,22 @@ let
   );
 in
 {
+  imports = [
+    (lib.mkRenamedOptionModule [ "designSystem" "package" ] [ "designSystem" "generated" ])
+  ];
+
   options.designSystem = {
     enable = lib.mkEnableOption "the design system fonts and desktop styling";
 
-    package = lib.mkOption {
-      type = lib.types.package;
-      default = self.packages.${system}.default;
-      description = "Built tokens to style the desktop with.";
+    generated = lib.mkOption {
+      type = lib.types.path;
+      default = self.lib.generated;
+      defaultText = lib.literalExpression "design-system.lib.generated";
+      description = ''
+        Generated theme files to style the desktop with. The module reads them while
+        Nix evaluates, so the default is the copy committed to the flake source, which
+        evaluates for any system without building anything.
+      '';
     };
 
     theme = lib.mkOption {

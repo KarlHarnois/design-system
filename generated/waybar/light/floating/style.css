@@ -1,0 +1,80 @@
+@import "colors.css";
+
+* {
+  font-family: "Iosevka Extended", "Iosevka", "Iosevka Term", monospace;
+  font-size: 12px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+label,
+button {
+  min-height: 16px;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+window#waybar > box {
+  background-color: @component_bar_style_floating_background;
+  color: @component_bar_style_floating_text;
+  border: 1px solid @component_bar_style_floating_outline;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+#workspaces button {
+  padding: 0 4px;
+  min-width: 8px;
+  margin-right: 4px;
+  background: transparent;
+  color: @component_bar_style_floating_text;
+}
+
+#workspaces button:last-child {
+  margin-right: 0;
+}
+
+#workspaces button.active {
+  background: @component_bar_style_floating_marker;
+  color: @component_bar_style_floating_marker_text;
+  box-shadow: inset 0 -0px @component_bar_style_floating_marker_text;
+}
+
+#pulseaudio,
+#battery {
+  padding: 0 4px;
+}
+
+#clock.date,
+#clock.time {
+  padding: 0 4px;
+}
+
+#pulseaudio {
+  margin-right: 7px;
+}
+
+#clock.date {
+  margin-right: 7px;
+}
+
+box#status {
+  margin-right: 14px;
+}
+
+#clock.time {
+  color: @component_bar_style_floating_emphasis;
+}
+
+#battery.critical:not(.charging) {
+  background: @component_bar_style_floating_marker;
+  color: @component_bar_style_floating_marker_text;
+  box-shadow: inset 0 -0px @component_bar_style_floating_marker_text;
+}

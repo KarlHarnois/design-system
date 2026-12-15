@@ -7,6 +7,7 @@
   "packageManager": "pnpm@12.9.0",
   "scripts": {
     "build": "tz build && rm -rf dist/grid && cd grid && knave task build-grid",
+    "generate": "tz build && rm -rf generated && mkdir generated && cp -r dist/base16 dist/glossary dist/hyprland dist/waybar generated/",
     "lint": "tz check",
     "test": "vitest run --dir tests",
     "typecheck": "tsc --noEmit",

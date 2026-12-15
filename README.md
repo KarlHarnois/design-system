@@ -16,8 +16,7 @@ pnpm install
 pnpm build
 ```
 
-If you change the tokens or the bar spec, run `pnpm generate` and commit `generated/`.
-Otherwise the `generated` check of `nix flake check` fails.
+After changing the tokens or the bar spec, run `pnpm generate` and commit `generated/`.
 
 Run `pnpm specimen` to browse the tokens in a Chromium window without extensions, so browser vim plugins leave its keys alone.
 
@@ -47,19 +46,4 @@ designSystem.waybar.colors."color.focus" = "#d79921";
 
 `designSystem.colors` holds every color token of the selected theme, by token id.
 
-## Read the generated theme files
-
-`lib.generated` is the path of the generated theme files committed in `generated/`:
-
-- `glossary/glossary.json`, every token with its value in each theme
-- `base16/<theme>.yaml`
-- `waybar/<theme>/<style>/`
-- `hyprland/<theme>/<style>/`
-
-**Read these files from `lib.generated`, never from the package.** Reading the package while Nix evaluates builds it for the target system.
-
-```nix
-glossary = builtins.fromJSON (
-  builtins.readFile "${inputs.design-system.lib.generated}/glossary/glossary.json"
-);
-```
+To read the theme files, such as `glossary/glossary.json`, use `lib.generated`, not the package: reading the package builds it during evaluation.
